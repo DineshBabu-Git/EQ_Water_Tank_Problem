@@ -69,6 +69,52 @@ function parseInput(text) {
   return { heights: heights };
 }
 
+function drawTank(heights, waterPerBar) {
+  const size = 30; // size of one cell
+  const ns = "http://www.w3.org/2000/svg";
+
+  let maxH = 0;
+  for (let i = 0; i < heights.length; i++) {
+    if (heights[i] > maxH) {
+      maxH = heights[i];
+    }
+  }
+  // at least one row so the svg is not empty
+  const rows = Math.max(maxH, 1);
+  const cols = heights.length;
+
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 " + cols * size + " " + rows * size);
+
+  for (let c = 0; c < cols; c++) {
+    // r = 0 is the bottom row
+    for (let r = 0; r < rows; r++) {
+      let color = "white";
+      if (r < heights[c]) {
+        color = "#ffff00";
+      } else if (r < heights[c] + waterPerBar[c]) {
+        color = "#00b0f0";
+      }
+
+      const cell = document.createElementNS(ns, "rect");
+      cell.setAttribute("x", c * size);
+      cell.setAttribute("y", (rows - 1 - r) * size);
+      cell.setAttribute("width", size);
+      cell.setAttribute("height", size);
+      cell.setAttribute("fill", color);
+      cell.setAttribute("stroke", "black");
+      cell.setAttribute("stroke-width", 1);
+      svg.appendChild(cell);
+    }
+  }
+
+  // remove the old drawing first
+  while (tankBox.firstChild) {
+    tankBox.removeChild(tankBox.firstChild);
+  }
+  tankBox.appendChild(svg);
+}
+
 function calculate() {
   errorBox.textContent = "";
 
