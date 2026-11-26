@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Tank Problem</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="container">
+    <h1>Water Tank Problem</h1>
+
+    <label for="heights">Block heights (comma separated)</label>
+    <div class="row">
+      <input type="text" id="heights" value="0,4,0,0,0,6,0,6,4,0">
+      <button type="button" id="calcBtn">Calculate</button>
+    </div>
+
+    <div id="error" class="error"></div>
+    <div id="result" class="result"></div>
+
+    <div id="tank" class="tank"></div>
+
+    <div class="legend">
+      <span class="box yellow"></span> Block
+      <span class="box blue"></span> Water
+    </div>
+  </main>
+</body>
+
+</html>
